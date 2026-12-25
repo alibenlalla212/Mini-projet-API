@@ -1,0 +1,14 @@
+HELP.md
+.gradle/
+build/
+.kotlin/
+.idea/
+*.iml
+out/
+.DS_Store
+local.properties
+data/
+*.mv.db
+*.trace.db
+
+!gradle/wrapper/gradle-wrapper.jar
