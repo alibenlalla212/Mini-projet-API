@@ -1,0 +1,5 @@
+$kind: http-request
+name: DELETE reservations/1
+url: http://localhost:8080/api/reservations/1
+method: DELETE
+order: 1000

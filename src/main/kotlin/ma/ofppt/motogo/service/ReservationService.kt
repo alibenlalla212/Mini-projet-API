@@ -12,23 +12,18 @@ import org.springframework.web.server.ResponseStatusException
 import java.time.temporal.ChronoUnit
 
 @Service
-class ReservationService(
-    private val reservationRepository: ReservationRepository,
-    private val motoRepository: MotoRepository,
-    private val clientRepository: ClientRepository
-) {
+class ReservationService(private val reservationRepository: ReservationRepository, private val motoRepository: MotoRepository, private val clientRepository: ClientRepository) {
 
     fun getAllReservations(): List<Reservation> = reservationRepository.findAll()
 
-    fun getReservationById(id: Long): Reservation? =
-        reservationRepository.findById(id).orElse(null)
+    fun getReservationById(id: Long): Reservation? = reservationRepository.findById(id).orElse(null)
 
-    private fun preparerReservation(
-        reservation: Reservation,
-        reservationId: Long? = null
-    ): Reservation {
+    private fun preparerReservation(reservation: Reservation, reservationId: Long? = null): Reservation {
         if (!reservation.dateFin.isAfter(reservation.dateDebut)) {
-            throw ResponseStatusException(HttpStatus.BAD_REQUEST, "La date de fin doit etre apres la date de debut")
+            throw ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "La date de fin doit etre apres la date de debut"
+            )
         }
 
         val motoId = reservation.moto?.id ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST, "Moto obligatoire")
@@ -37,45 +32,25 @@ class ReservationService(
                 ResponseStatusException(HttpStatus.NOT_FOUND, "Moto introuvable")
             }
 
-        if (reservation.statut != StatutReservation.ANNULEE && !moto.disponible){
-            throw ResponseStatusException(
-                HttpStatus.CONFLICT,
-                "Cette moto n est pas disponible"
-            )
+        if (reservation.statut != StatutReservation.ANNULEE && !moto.disponible) {
+            throw ResponseStatusException(HttpStatus.CONFLICT, "Cette moto n'est pas disponible")
         }
 
-        val clientId = reservation.client?.id
-            ?: throw ResponseStatusException(
-                HttpStatus.BAD_REQUEST,
-                "Client obligatoire"
-            )
+        val clientId = reservation.client?.id ?: throw ResponseStatusException(HttpStatus.BAD_REQUEST, "Client obligatoire")
 
-        val client = clientRepository.findById(clientId)
-            .orElseThrow {
+        val client = clientRepository.findById(clientId).orElseThrow {
                 ResponseStatusException(HttpStatus.NOT_FOUND, "Client introuvable")
             }
 
         if (reservation.statut != StatutReservation.ANNULEE) {
-            val existe = reservationRepository.existsReservationForDates(
-                motoId,
-                reservation.dateDebut,
-                reservation.dateFin,
-                StatutReservation.ANNULEE,
-                reservationId
-            )
+            val existe = reservationRepository.existsReservationForDates(motoId, reservation.dateDebut, reservation.dateFin, StatutReservation.ANNULEE, reservationId)
 
             if (existe) {
-                throw ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "cette moto est deja reservee pendant cette periode"
-                )
+                throw ResponseStatusException(HttpStatus.CONFLICT, "Cette moto est deja reservee pendant cette periode")
             }
         }
 
-        val nombreJours = ChronoUnit.DAYS.between(
-            reservation.dateDebut,
-            reservation.dateFin
-        )
+        val nombreJours = ChronoUnit.DAYS.between(reservation.dateDebut, reservation.dateFin)
 
         reservation.moto = moto
         reservation.client = client
@@ -107,11 +82,8 @@ class ReservationService(
 
     fun deleteReservation(id: Long): Boolean {
         if (!reservationRepository.existsById(id))
-
             return false
-
         reservationRepository.deleteById(id)
-
         return true
     }
 }

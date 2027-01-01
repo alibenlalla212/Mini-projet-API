@@ -1,0 +1,5 @@
+$kind: http-request
+name: DELETE categories/1
+url: http://localhost:8080/api/categories/1
+method: DELETE
+order: 5000

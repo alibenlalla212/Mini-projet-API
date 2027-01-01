@@ -1,0 +1,19 @@
+$kind: http-request
+name: PUT motos/1
+url: http://localhost:8080/api/motos/1
+method: PUT
+body:
+  type: json
+  content: |-
+    {
+        "marque": "Yamaha",
+        "modele": "MT-07",
+        "immatriculation": "12345-A-8",
+        "cylindree": 689,
+        "prixParJour": 400,
+        "disponible": true,
+        "categorie": {
+            "id": 1
+        }
+    }
+order: 2000

@@ -17,8 +17,7 @@ class CategorieController(private val categorieService: CategorieService) {
     @GetMapping("/{id}")
     fun getCategorieById(@PathVariable id: Long): ResponseEntity<Categorie> {
 
-        val categorie = categorieService.getCategorieById(id)
-            ?: return ResponseEntity.notFound().build()
+        val categorie = categorieService.getCategorieById(id) ?: return ResponseEntity.notFound().build()
 
         return ResponseEntity.ok(categorie)
     }
@@ -33,8 +32,7 @@ class CategorieController(private val categorieService: CategorieService) {
 
     @PutMapping("/{id}")
     fun updateCategorie(@PathVariable id: Long, @RequestBody categorieDetails: Categorie): ResponseEntity<Categorie> {
-        val categorieModifiee = categorieService.updateCategorie(id, categorieDetails)
-            ?: return ResponseEntity.notFound().build()
+        val categorieModifiee = categorieService.updateCategorie(id, categorieDetails) ?: return ResponseEntity.notFound().build()
 
         return ResponseEntity.ok(categorieModifiee)
     }

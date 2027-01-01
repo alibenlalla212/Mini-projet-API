@@ -1,0 +1,19 @@
+$kind: http-request
+url: http://localhost:8080/api/reservations
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "dateDebut": "2027-03-10",
+        "dateFin": "2027-03-12",
+        "options": "gants",
+        "statut": "CONFIRMEE",
+        "moto": {
+            "id": 1
+        },
+        "client": {
+            "id": 1
+        }
+    }
+order: 4000

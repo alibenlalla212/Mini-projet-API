@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://localhost:8080/api/clients
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "nom": "Yassine",
+        "telephone": "0622222222"
+    }
+order: 3000

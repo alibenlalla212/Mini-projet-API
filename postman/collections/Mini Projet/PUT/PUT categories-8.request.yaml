@@ -1,0 +1,12 @@
+$kind: http-request
+name: PUT categories/8
+url: http://localhost:8080/api/categories/8
+method: PUT
+body:
+  type: json
+  content: |-
+    {
+        "nom": "Route",
+        "description": "Motos de route"
+    }
+order: 1000

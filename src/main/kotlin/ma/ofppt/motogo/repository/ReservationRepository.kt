@@ -9,6 +9,10 @@ import java.time.LocalDate
 
 interface ReservationRepository : JpaRepository<Reservation, Long> {
 
+    fun existsByMotoId(motoId: Long): Boolean
+
+    fun existsByClientId(clientId: Long): Boolean
+
     @Query("""
         SELECT CASE WHEN COUNT(r) > 0 THEN true ELSE false END
         FROM Reservation r
@@ -16,7 +20,8 @@ interface ReservationRepository : JpaRepository<Reservation, Long> {
           AND r.statut <> :statutAnnulee
           AND r.dateDebut < :dateFin
           AND r.dateFin > :dateDebut
-          AND (:reservationId IS NULL OR r.id <> :reservationId)""")
+          AND (:reservationId IS NULL OR r.id <> :reservationId)
+          """)
     fun existsReservationForDates(
         @Param("motoId") motoId: Long,
         @Param("dateDebut") dateDebut: LocalDate,

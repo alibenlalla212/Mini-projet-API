@@ -1,0 +1,12 @@
+$kind: http-request
+name: PUT clients/1
+url: http://localhost:8080/api/clients/1
+method: PUT
+body:
+  type: json
+  content: |-
+    {
+        "nom": "Ali",
+        "telephone": "0633333333"
+    }
+order: 3000

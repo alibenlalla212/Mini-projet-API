@@ -7,7 +7,5 @@ import org.springframework.boot.runApplication
 class MotoGoApplication
 
 fun main(args: Array<String>){
-
     runApplication<MotoGoApplication>(*args)
-
 }

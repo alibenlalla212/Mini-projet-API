@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://localhost:8080/api/categories
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "nom": "Touring",
+        "description": "Motos de voyage"
+    }
+order: 1000

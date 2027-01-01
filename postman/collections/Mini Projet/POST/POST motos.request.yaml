@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:8080/api/motos
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "marque": "BMW",
+        "modele": "F 900 XR",
+        "immatriculation": "45678-A-8",
+        "cylindree": 895,
+        "prixParJour": 500,
+        "categorie": {
+            "id": 9
+        }
+    }
+order: 2000

@@ -5,9 +5,8 @@ import jakarta.persistence.*
 
 @Entity
 @Table(name = "motos")
-class Moto(
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+class Moto(@Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+
     var id: Long? = null,
 
     var marque: String = "",
@@ -25,7 +24,7 @@ class Moto(
 
     @ManyToOne
     @JoinColumn(name = "categorie_id")
-    var categorie: Categorie? = null){
+    var categorie: Categorie? = null) {
     @OneToMany(mappedBy = "moto")
     @JsonIgnore
     var reservations: MutableList<Reservation> = mutableListOf()

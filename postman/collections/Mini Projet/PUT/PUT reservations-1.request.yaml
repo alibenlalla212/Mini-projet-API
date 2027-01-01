@@ -1,0 +1,20 @@
+$kind: http-request
+name: PUT reservations/1
+url: http://localhost:8080/api/reservations/1
+method: PUT
+body:
+  type: json
+  content: |-
+    {
+        "dateDebut": "2027-02-01",
+        "dateFin": "2027-02-06",
+        "options": "casque",
+        "statut": "CONFIRMEE",
+        "moto": {
+            "id": 2
+        },
+        "client": {
+            "id": 1
+        }
+    }
+order: 4000
